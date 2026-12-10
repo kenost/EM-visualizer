@@ -11,3 +11,9 @@ The scene is a static SVG illustration. Frequency selection does not change colo
 ```sh
 node --test spectrum.test.js
 ```
+
+## Stage 2: initial physical models
+
+The garden remains a reference image: no frequency-dependent landscape rendering is claimed. The thermal experiment calculates ideal blackbody spectral radiance per unit frequency using Planck's law at the selected frequency and a chosen temperature. It assumes emissivity 1 and does not model reflected radiation or a detector. The 60 keV narrow-beam transmission experiment uses Beer–Lambert attenuation and NIST mass attenuation coefficients for water (0.2059 cm²/g) and cortical bone (0.3148 cm²/g), using assumed densities of 1 and 1.85 g/cm³ respectively. Water is only a rough soft-tissue proxy. It omits scatter, anatomical geometry and detector response; it is not medical advice.
+
+Sources: [NIST water](https://physics.nist.gov/PhysRefData/XrayMassCoef/ComTab/water.html), [NIST cortical bone](https://physics.nist.gov/PhysRefData/XrayMassCoef/ComTab/bone.html). Sun position, atmosphere, artificial illumination and frequency-dependent material imagery remain future work; the current stage does not represent their simulation.

@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#111a24">
   <title>EM Visualizer – The electromagnetic spectrum</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="physics.js"></script>
   <script defer src="spectrum.js"></script>
 </head>
 <body>
@@ -17,7 +18,7 @@
     </header>
     <figure>
       <img src="garden.svg" width="1000" height="580" alt="Illustrated garden with a man and a woman in front of a house, with forest, hills and the sun behind them.">
-      <figcaption><span class="dot" aria-hidden="true"></span> Scene 01 · The garden <span class="fixed">Static colour image</span></figcaption>
+      <figcaption><span class="dot" aria-hidden="true"></span> Scene 01 · The garden <span class="fixed">Reference image · visible light</span></figcaption>
     </figure>
     <section aria-labelledby="controls">
       <div class="control-head">
@@ -34,8 +35,33 @@
         <div><label for="frequency-hz">Frequency</label><output id="frequency-hz" for="frequency">≈ 546 THz</output></div>
         <div><label for="wavelength">Wavelength in vacuum</label><output id="wavelength" for="frequency">≈ 549 nm</output></div>
       </div>
-      <p id="simulation-note" class="note"><strong>Stage 1 · spectral simulation is not yet implemented.</strong> The slider changes only the readouts; the colours and lighting of the scene remain unchanged.</p>
+      <p id="simulation-note" class="note"><strong>Reference illustration.</strong> The scene is not a simulated image at the selected frequency. The experiments below are independent, simplified models; other spectral interactions are not yet modelled.</p>
       <noscript><p>Enable JavaScript to use the frequency slider.</p></noscript>
+    </section>
+    <section aria-labelledby="experiments-title">
+      <h2 id="experiments-title">Physical experiments</h2>
+      <p class="scale-help">Explore two calculated examples. They do not transform the garden illustration.</p>
+      <div class="experiments">
+        <article>
+          <h3>Thermal emission</h3>
+          <p>Ideal blackbody radiance at the selected frequency. Real surfaces have wavelength-dependent emissivity and may reflect their surroundings.</p>
+          <label for="temperature">Temperature: <output id="temp-value">300 K</output></label>
+          <input id="temperature" type="range" min="200" max="1000" value="300" step="1">
+          <p><strong id="radiance">—</strong><br><span class="scale-help">W · m⁻² · sr⁻¹ · Hz⁻¹</span></p>
+          <p class="scale-help">Thermal emission is calculated at all slider frequencies; this is not a simulated detector image.</p>
+        </article>
+        <article>
+          <h3>X-ray transmission · 60 keV</h3>
+          <p>A narrow-beam example with a source behind a uniform slab. Scattered photons are not counted. This calculation is fixed at 60 keV and is independent of the frequency slider.</p>
+          <label for="material">Material</label>
+          <select id="material"><option value="water">Water (soft-tissue proxy)</option><option value="bone">Cortical bone</option></select>
+          <label for="thickness">Thickness: <output id="thickness-value">1.0 cm</output></label>
+          <input id="thickness" type="range" min="0" max="30" step="0.1" value="1">
+          <p>Unscattered transmission: <strong id="transmission">—</strong></p>
+          <p class="scale-help">Water is not a complete tissue model; bone density is assumed to be 1.85 g/cm³. Not for clinical use.</p>
+        </article>
+      </div>
+      <details><summary>Sources and limitations</summary><p>Thermal radiance uses Planck's law for an ideal blackbody. See <a href="https://www.nist.gov/pml/owm/si-units-temperature">NIST temperature and SI units</a>. X-ray attenuation uses the NIST mass attenuation coefficients at 0.06 MeV for <a href="https://physics.nist.gov/PhysRefData/XrayMassCoef/ComTab/water.html">water</a> and <a href="https://physics.nist.gov/PhysRefData/XrayMassCoef/ComTab/bone.html">cortical bone</a>, with Beer–Lambert attenuation. Coefficients and assumed densities do not model mixtures, scatter, detector response or anatomy. Sun position, atmosphere, active illumination and material-dependent scene images are not implemented.</p></details>
     </section>
   </main>
 </body>

@@ -45,11 +45,23 @@ if (typeof document !== "undefined") {
     strip.appendChild(segment);
     previous = end;
   }
+  const temp = document.querySelector('#temperature');
+  const thickness = document.querySelector('#thickness');
+  const material = document.querySelector('#material');
+  function updateExperiments() {
+    const t = Number(temp.value), d = Number(thickness.value);
+    document.querySelector('#temp-value').value = `${t} K`;
+    document.querySelector('#thickness-value').value = `${d.toFixed(1)} cm`;
+    document.querySelector('#radiance').textContent = scientific.format(planckFrequency(10 ** Number(frequency.value), t));
+    document.querySelector('#transmission').textContent = `${(100 * transmission(material.value, d)).toFixed(2)}%`;
+  }
+  [temp, thickness, material].forEach(el => el.addEventListener('input', updateExperiments));
   function update() {
     const sample = sampleSpectrum(Number(frequency.value));
     band.value = sample.band;
     hz.value = formatQuantity(sample.hz, hzUnits);
     wavelength.value = formatQuantity(sample.meters, meterUnits);
+    updateExperiments();
     frequency.setAttribute("aria-valuetext", `${hz.value}, ${sample.band}, wavelength ${wavelength.value}`);
   }
   frequency.addEventListener("input", update);
