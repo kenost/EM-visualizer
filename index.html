@@ -1,41 +1,41 @@
 <!doctype html>
-<html lang="sv">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111a24">
-  <title>EM Visualizer – Det elektromagnetiska spektrumet</title>
+  <title>EM Visualizer – The electromagnetic spectrum</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="spectrum.js"></script>
 </head>
 <body>
   <main>
     <header>
-      <p class="eyebrow"><span aria-hidden="true">◉</span> OPTISKT LABB / 01</p>
+      <p class="eyebrow"><span aria-hidden="true">◉</span> OPTICAL LAB / 01</p>
       <h1>EM Visualizer<span>.</span></h1>
-      <p>Utforska det elektromagnetiska spektrumet.</p>
+      <p>Explore the electromagnetic spectrum.</p>
     </header>
     <figure>
-      <img src="garden.svg" width="1000" height="580" alt="Tecknad trädgård med en man och en kvinna vid en villa. Bakom dem syns en skog, kullar och en sol.">
-      <figcaption><span class="dot" aria-hidden="true"></span> Scen 01 · Trädgården <span class="fixed">Fast färgbild</span></figcaption>
+      <img src="garden.svg" width="1000" height="580" alt="Illustrated garden with a man and a woman in front of a house, with forest, hills and the sun behind them.">
+      <figcaption><span class="dot" aria-hidden="true"></span> Scene 01 · The garden <span class="fixed">Static colour image</span></figcaption>
     </figure>
     <section aria-labelledby="controls">
       <div class="control-head">
-        <h2 id="controls">Frekvens</h2>
-        <output id="band" for="frequency">Synligt ljus</output>
+        <h2 id="controls">Frequency</h2>
+        <output id="band" for="frequency">Visible light</output>
       </div>
-      <p id="scale-help" class="scale-help">Logaritmisk skala: lika långa steg motsvarar samma frekvenskvot.</p>
+      <p id="scale-help" class="scale-help">Logarithmic scale: equal distances correspond to equal frequency ratios.</p>
       <div class="track-wrap">
         <div class="band-strip" id="band-strip" aria-hidden="true"></div>
-        <input id="frequency" aria-label="Frekvens" aria-describedby="scale-help simulation-note" type="range" min="3" max="22" step="0.001" value="14.737">
+        <input id="frequency" aria-label="Frequency" aria-describedby="scale-help simulation-note" type="range" min="3" max="22" step="0.001" value="14.737">
       </div>
-      <div class="endpoints" aria-hidden="true"><span>Radiovågor</span><span>Gammastrålning</span></div>
+      <div class="endpoints" aria-hidden="true"><span>Radio waves</span><span>Gamma rays</span></div>
       <div class="readouts">
-        <div><label for="frequency-hz">Frekvens</label><output id="frequency-hz" for="frequency">≈ 546 THz</output></div>
-        <div><label for="wavelength">Våglängd i vakuum</label><output id="wavelength" for="frequency">≈ 549 nm</output></div>
+        <div><label for="frequency-hz">Frequency</label><output id="frequency-hz" for="frequency">≈ 546 THz</output></div>
+        <div><label for="wavelength">Wavelength in vacuum</label><output id="wavelength" for="frequency">≈ 549 nm</output></div>
       </div>
-      <p id="simulation-note" class="note"><strong>Steg 1 · ingen spektralsimulering ännu.</strong> Reglaget ändrar bara mätvärdena; bildens färger och belysning är alltid desamma.</p>
-      <noscript><p>Aktivera JavaScript för att använda frekvensreglaget.</p></noscript>
+      <p id="simulation-note" class="note"><strong>Stage 1 · spectral simulation is not yet implemented.</strong> The slider changes only the readouts; the colours and lighting of the scene remain unchanged.</p>
+      <noscript><p>Enable JavaScript to use the frequency slider.</p></noscript>
     </section>
   </main>
 </body>

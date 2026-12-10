@@ -4,17 +4,17 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const { sampleSpectrum, LIGHT_SPEED, MIN_LOG_HZ, MAX_LOG_HZ } = require("./spectrum.js");
 
-test("reglagets ändpunkter täcker radio till gamma", () => {
-  assert.deepEqual(sampleSpectrum(MIN_LOG_HZ), { hz: 1e3, meters: 299792.458, band: "Radiovågor" });
+test("slider endpoints span radio to gamma", () => {
+  assert.deepEqual(sampleSpectrum(MIN_LOG_HZ), { hz: 1e3, meters: 299792.458, band: "Radio waves" });
   assert.equal(sampleSpectrum(MAX_LOG_HZ).hz, 1e22);
-  assert.equal(sampleSpectrum(MAX_LOG_HZ).band, "Gammastrålning");
+  assert.equal(sampleSpectrum(MAX_LOG_HZ).band, "Gamma rays");
 });
 
-test("representativa våglängder kategoriseras i samtliga band", () => {
+test("representative wavelengths are classified across all bands", () => {
   const cases = [
-    [10, "Radiovågor"], [.1, "Mikrovågor"], [10e-6, "Infrarött"],
-    [550e-9, "Synligt ljus"], [100e-9, "Ultraviolett"],
-    [1e-9, "Röntgenstrålning"], [1e-12, "Gammastrålning"]
+    [10, "Radio waves"], [.1, "Microwaves"], [10e-6, "Infrared"],
+    [550e-9, "Visible light"], [100e-9, "Ultraviolet"],
+    [1e-9, "X-rays"], [1e-12, "Gamma rays"]
   ];
   for (const [meters, band] of cases) {
     const actual = sampleSpectrum(Math.log10(LIGHT_SPEED / meters));
@@ -23,7 +23,7 @@ test("representativa våglängder kategoriseras i samtliga band", () => {
   }
 });
 
-test("ett decennium innebär tio gånger frekvens och en tiondel av våglängden", () => {
+test("one decade means ten times the frequency and one tenth of the wavelength", () => {
   assert.equal(sampleSpectrum(11).hz / sampleSpectrum(10).hz, 10);
   assert.ok(Math.abs(sampleSpectrum(10).meters / sampleSpectrum(11).meters - 10) < 1e-12);
 });

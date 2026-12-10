@@ -4,13 +4,13 @@ const LIGHT_SPEED = 299_792_458;
 const MIN_LOG_HZ = 3;
 const MAX_LOG_HZ = 22;
 const SPECTRUM = [
-  { label: "Radiovågor", upperHz: 3e8, color: "#7d9ecc" },
-  { label: "Mikrovågor", upperHz: 3e11, color: "#91bad3" },
-  { label: "Infrarött", upperHz: LIGHT_SPEED / (780e-9), color: "#c27b70" },
-  { label: "Synligt ljus", upperHz: LIGHT_SPEED / (380e-9), color: "linear-gradient(90deg, #eb6e64, #f8d76e, #87cf7f, #77a6ef, #c48cec)" },
-  { label: "Ultraviolett", upperHz: LIGHT_SPEED / (10e-9), color: "#ac8ddb" },
-  { label: "Röntgenstrålning", upperHz: LIGHT_SPEED / (0.01e-9), color: "#8d9bcf" },
-  { label: "Gammastrålning", upperHz: Infinity, color: "#eac085" }
+  { label: "Radio waves", upperHz: 3e8, color: "#7d9ecc" },
+  { label: "Microwaves", upperHz: 3e11, color: "#91bad3" },
+  { label: "Infrared", upperHz: LIGHT_SPEED / (780e-9), color: "#c27b70" },
+  { label: "Visible light", upperHz: LIGHT_SPEED / (380e-9), color: "linear-gradient(90deg, #eb6e64, #f8d76e, #87cf7f, #77a6ef, #c48cec)" },
+  { label: "Ultraviolet", upperHz: LIGHT_SPEED / (10e-9), color: "#ac8ddb" },
+  { label: "X-rays", upperHz: LIGHT_SPEED / (0.01e-9), color: "#8d9bcf" },
+  { label: "Gamma rays", upperHz: Infinity, color: "#eac085" }
 ];
 
 function sampleSpectrum(logHz) {
@@ -18,8 +18,8 @@ function sampleSpectrum(logHz) {
   return { hz, meters: LIGHT_SPEED / hz, band: SPECTRUM.find(({ upperHz }) => hz < upperHz).label };
 }
 
-const formatter = new Intl.NumberFormat("sv-SE", { maximumSignificantDigits: 3 });
-const scientific = new Intl.NumberFormat("sv-SE", { notation: "scientific", maximumSignificantDigits: 3 });
+const formatter = new Intl.NumberFormat("en-GB", { maximumSignificantDigits: 3 });
+const scientific = new Intl.NumberFormat("en-GB", { notation: "scientific", maximumSignificantDigits: 3 });
 const hzUnits = [[1e18, "EHz"], [1e15, "PHz"], [1e12, "THz"], [1e9, "GHz"], [1e6, "MHz"], [1e3, "kHz"], [1, "Hz"]];
 const meterUnits = [[1e3, "km"], [1, "m"], [1e-2, "cm"], [1e-3, "mm"], [1e-6, "µm"], [1e-9, "nm"], [1e-12, "pm"], [1e-15, "fm"]];
 
@@ -50,7 +50,7 @@ if (typeof document !== "undefined") {
     band.value = sample.band;
     hz.value = formatQuantity(sample.hz, hzUnits);
     wavelength.value = formatQuantity(sample.meters, meterUnits);
-    frequency.setAttribute("aria-valuetext", `${hz.value}, ${sample.band}, våglängd ${wavelength.value}`);
+    frequency.setAttribute("aria-valuetext", `${hz.value}, ${sample.band}, wavelength ${wavelength.value}`);
   }
   frequency.addEventListener("input", update);
   update();
