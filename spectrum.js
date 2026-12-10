@@ -47,6 +47,7 @@ if (typeof document !== "undefined") {
   }
   const scene = document.querySelector('#scene');
   const sun = document.querySelector('#sun-angle');
+  const illumination = document.querySelector('#illumination');
   const sunGraphic = document.querySelector('#sun');
   const modeTitle = document.querySelector('#mode-title');
   const modeDetail = document.querySelector('#mode-detail');
@@ -62,7 +63,14 @@ if (typeof document !== "undefined") {
     document.querySelector('#sun-value').value = `${angle}°`;
     sunGraphic.setAttribute('transform', `translate(0 ${(45 - angle) * 2.4})`);
     sunGraphic.style.opacity = angle < 0 ? '0' : '1';
-    scene.classList.toggle('night', angle < 0 && mode === 'visible');
+    const artificial = illumination.value === 'artificial';
+    scene.classList.toggle('night', angle < 0 && mode === 'visible' && !artificial);
+    document.querySelector('#illumination-note').textContent = artificial
+      ? 'A hypothetical local source is selected. In visible light it keeps the illustration bright at night; source intensity and spectral response are not simulated. No source is activated in reality.'
+      : 'Natural daylight is selected. The visible illustration is dimmed below the horizon; the change is illustrative, not a measured brightness.';
+    document.querySelector('#atmosphere-note').textContent = artificial
+      ? 'Local source: the atmospheric path from the Sun is not applied. Source–object and object–detector transmission are not modelled.'
+      : atmosphereHint(wavelength, angle);
     if (mode === 'visible') {
       sceneLabel.textContent = 'Visible-light reference';
       modeTitle.textContent = 'Visible-light reference.';
@@ -78,6 +86,7 @@ if (typeof document !== "undefined") {
     }
   }
   sun.addEventListener('input', updateScene);
+  illumination.addEventListener('change', updateScene);
   const temp = document.querySelector('#temperature');
   const thickness = document.querySelector('#thickness');
   const material = document.querySelector('#material');

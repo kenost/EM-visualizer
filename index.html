@@ -453,7 +453,12 @@
         <div><label for="wavelength">Wavelength in vacuum</label><output id="wavelength" for="frequency">≈ 549 nm</output></div>
       </div>
       <p id="simulation-note" class="note"><strong id="mode-title">Visible-light reference.</strong> <span id="mode-detail">An illustrative scene, not a calibrated photograph.</span></p>
-      <div class="sun-control"><label for="sun-angle">Sun elevation: <output id="sun-value">45°</output></label><input id="sun-angle" type="range" min="-10" max="80" value="45" step="1"><p class="scale-help">Moves the illustrative sun and dims the visible scene below the horizon. Shadows, atmospheric filtering and thermal history are not simulated.</p></div>
+      <div class="sun-control"><label for="illumination">Illumination scenario</label>
+        <select id="illumination"><option value="natural">Natural daylight</option><option value="artificial">Hypothetical local source</option></select>
+        <p id="illumination-note" class="scale-help"></p>
+        <label for="sun-angle">Sun elevation: <output id="sun-value">45°</output></label><input id="sun-angle" type="range" min="-10" max="80" value="45" step="1">
+        <p id="atmosphere-note" class="atmosphere-note" aria-live="polite"></p>
+        <p class="scale-help">Atmosphere descriptions are qualitative, not calculated transmission. The sun moves in the illustration; shadows, atmospheric radiative transfer and thermal history are not simulated.</p></div>
       <noscript><p>Enable JavaScript to use the frequency slider.</p></noscript>
     </section>
     <section aria-labelledby="experiments-title">
@@ -479,7 +484,7 @@
           <p class="scale-help">Water is not a complete tissue model; bone density is assumed to be 1.85 g/cm³. Not for clinical use.</p>
         </article>
       </div>
-      <details><summary>Sources and limitations</summary><p>Thermal radiance uses Planck's law for an ideal blackbody. See <a href="https://www.nist.gov/pml/owm/si-units-temperature">NIST temperature and SI units</a>. X-ray attenuation uses the NIST mass attenuation coefficients at 0.06 MeV for <a href="https://physics.nist.gov/PhysRefData/XrayMassCoef/ComTab/water.html">water</a> and <a href="https://physics.nist.gov/PhysRefData/XrayMassCoef/ComTab/bone.html">cortical bone</a>, with Beer–Lambert attenuation. Coefficients and assumed densities do not model mixtures, scatter, detector response or anatomy. Sun position, atmosphere, active illumination and material-dependent scene images are not implemented.</p></details>
+      <details><summary>Sources and limitations</summary><p>Thermal radiance uses Planck's law for an ideal blackbody. See <a href="https://www.nist.gov/pml/owm/si-units-temperature">NIST temperature and SI units</a>. X-ray attenuation uses the NIST mass attenuation coefficients at 0.06 MeV for <a href="https://physics.nist.gov/PhysRefData/XrayMassCoef/ComTab/water.html">water</a> and <a href="https://physics.nist.gov/PhysRefData/XrayMassCoef/ComTab/bone.html">cortical bone</a>, with Beer–Lambert attenuation. Coefficients and assumed densities do not model mixtures, scatter, detector response or anatomy. The atmospheric guide is qualitative; source intensity, shadows, radiative transfer and material-dependent scene images are not simulated. See <a href="https://science.nasa.gov/ems/01_intro/">NASA’s introduction to the electromagnetic spectrum and atmospheric windows</a>.</p></details>
     </section>
   </main>
 </body>
