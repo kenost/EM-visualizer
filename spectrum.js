@@ -45,6 +45,39 @@ if (typeof document !== "undefined") {
     strip.appendChild(segment);
     previous = end;
   }
+  const scene = document.querySelector('#scene');
+  const sun = document.querySelector('#sun-angle');
+  const sunGraphic = document.querySelector('#sun');
+  const modeTitle = document.querySelector('#mode-title');
+  const modeDetail = document.querySelector('#mode-detail');
+  const unsupported = document.querySelector('#unsupported');
+  const sceneLabel = document.querySelector('.fixed');
+  function updateScene() {
+    const wavelength = LIGHT_SPEED / (10 ** Number(frequency.value));
+    const mode = wavelength >= 380e-9 && wavelength <= 780e-9 ? 'visible'
+      : wavelength >= 8e-6 && wavelength <= 14e-6 ? 'thermal' : 'unsupported';
+    scene.dataset.mode = mode;
+    unsupported.hidden = mode !== 'unsupported';
+    const angle = Number(sun.value);
+    document.querySelector('#sun-value').value = `${angle}°`;
+    sunGraphic.setAttribute('transform', `translate(0 ${(45 - angle) * 2.4})`);
+    sunGraphic.style.opacity = angle < 0 ? '0' : '1';
+    scene.classList.toggle('night', angle < 0 && mode === 'visible');
+    if (mode === 'visible') {
+      sceneLabel.textContent = 'Visible-light reference';
+      modeTitle.textContent = 'Visible-light reference.';
+      modeDetail.textContent = 'The fixed illustration is not a calibrated photograph; its colours do not resolve individual visible wavelengths.';
+    } else if (mode === 'thermal') {
+      sceneLabel.textContent = 'Schematic false colour';
+      modeTitle.textContent = 'Illustrative thermal contrast, not a prediction.';
+      modeDetail.textContent = 'Warm-coloured people and cooler surroundings are assigned by hand. This is not a temperature measurement or a Planck calculation per pixel; temperature, emissivity, reflections and shadows are not modelled.';
+    } else {
+      sceneLabel.textContent = 'No image model';
+      modeTitle.textContent = 'No scene model at this frequency.';
+      modeDetail.textContent = 'The dimmed reference image does not show how the scene would appear in this band.';
+    }
+  }
+  sun.addEventListener('input', updateScene);
   const temp = document.querySelector('#temperature');
   const thickness = document.querySelector('#thickness');
   const material = document.querySelector('#material');
@@ -62,6 +95,7 @@ if (typeof document !== "undefined") {
     hz.value = formatQuantity(sample.hz, hzUnits);
     wavelength.value = formatQuantity(sample.meters, meterUnits);
     updateExperiments();
+    updateScene();
     frequency.setAttribute("aria-valuetext", `${hz.value}, ${sample.band}, wavelength ${wavelength.value}`);
   }
   frequency.addEventListener("input", update);
