@@ -1,0 +1,58 @@
+"use strict";
+
+const LIGHT_SPEED = 299_792_458;
+const MIN_LOG_HZ = 3;
+const MAX_LOG_HZ = 22;
+const SPECTRUM = [
+  { label: "Radiovågor", upperHz: 3e8, color: "#7d9ecc" },
+  { label: "Mikrovågor", upperHz: 3e11, color: "#91bad3" },
+  { label: "Infrarött", upperHz: LIGHT_SPEED / (780e-9), color: "#c27b70" },
+  { label: "Synligt ljus", upperHz: LIGHT_SPEED / (380e-9), color: "linear-gradient(90deg, #eb6e64, #f8d76e, #87cf7f, #77a6ef, #c48cec)" },
+  { label: "Ultraviolett", upperHz: LIGHT_SPEED / (10e-9), color: "#ac8ddb" },
+  { label: "Röntgenstrålning", upperHz: LIGHT_SPEED / (0.01e-9), color: "#8d9bcf" },
+  { label: "Gammastrålning", upperHz: Infinity, color: "#eac085" }
+];
+
+function sampleSpectrum(logHz) {
+  const hz = 10 ** logHz;
+  return { hz, meters: LIGHT_SPEED / hz, band: SPECTRUM.find(({ upperHz }) => hz < upperHz).label };
+}
+
+const formatter = new Intl.NumberFormat("sv-SE", { maximumSignificantDigits: 3 });
+const scientific = new Intl.NumberFormat("sv-SE", { notation: "scientific", maximumSignificantDigits: 3 });
+const hzUnits = [[1e18, "EHz"], [1e15, "PHz"], [1e12, "THz"], [1e9, "GHz"], [1e6, "MHz"], [1e3, "kHz"], [1, "Hz"]];
+const meterUnits = [[1e3, "km"], [1, "m"], [1e-2, "cm"], [1e-3, "mm"], [1e-6, "µm"], [1e-9, "nm"], [1e-12, "pm"], [1e-15, "fm"]];
+
+function formatQuantity(value, units) {
+  const unit = units.find(([scale]) => value >= scale);
+  if (!unit) return `≈ ${scientific.format(value)} ${units === meterUnits ? "m" : "Hz"}`;
+  const [scale, label] = unit;
+  return `≈ ${formatter.format(value / scale)} ${label}`;
+}
+
+if (typeof document !== "undefined") {
+  const frequency = document.querySelector("#frequency");
+  const band = document.querySelector("#band");
+  const hz = document.querySelector("#frequency-hz");
+  const wavelength = document.querySelector("#wavelength");
+  const strip = document.querySelector("#band-strip");
+  let previous = MIN_LOG_HZ;
+  for (const { upperHz, color } of SPECTRUM) {
+    const end = Math.min(MAX_LOG_HZ, Math.log10(upperHz));
+    const segment = document.createElement("span");
+    segment.style.width = `${100 * (end - previous) / (MAX_LOG_HZ - MIN_LOG_HZ)}%`;
+    segment.style.background = color;
+    strip.appendChild(segment);
+    previous = end;
+  }
+  function update() {
+    const sample = sampleSpectrum(Number(frequency.value));
+    band.value = sample.band;
+    hz.value = formatQuantity(sample.hz, hzUnits);
+    wavelength.value = formatQuantity(sample.meters, meterUnits);
+    frequency.setAttribute("aria-valuetext", `${hz.value}, ${sample.band}, våglängd ${wavelength.value}`);
+  }
+  frequency.addEventListener("input", update);
+  update();
+}
+if (typeof module !== "undefined") module.exports = { sampleSpectrum, LIGHT_SPEED, MIN_LOG_HZ, MAX_LOG_HZ };
